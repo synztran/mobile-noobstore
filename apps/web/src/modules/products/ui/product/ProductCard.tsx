@@ -170,7 +170,7 @@ export const ProductCard = memo(function ProductCard({
 
   return (
     <>
-        <div className="group relative flex h-full flex-col justify-between gap-2">
+        <div className="group relative flex h-full flex-col justify-between gap-2 lg:rounded-2xl lg:border lg:border-transparent lg:bg-surface-container-lowest lg:p-2 lg:shadow-ambient-sm lg:transition-[border-color,box-shadow] lg:duration-300 lg:hover:border-primary/20 lg:hover:shadow-[0_24px_56px_-12px_rgba(155,63,28,0.2)] motion-reduce:lg:transition-none">
         <div
             ref={imageRef}
             className="relative mb-2 aspect-[1/1] overflow-hidden rounded-xl bg-surface-container"
@@ -187,10 +187,10 @@ export const ProductCard = memo(function ProductCard({
                   alt={product.name}
                   fill
                   priority={imagePriority}
-                  className={
+                    className={
                     product.slug === "dcs-solar-green"
-                      ? "object-cover object-[center_35%]"
-                      : "object-cover"
+                      ? "object-cover object-[center_35%] lg:transition-transform lg:duration-500 lg:ease-out lg:group-hover:scale-[1.04] motion-reduce:lg:transform-none motion-reduce:lg:transition-none"
+                      : "object-cover lg:transition-transform lg:duration-500 lg:ease-out lg:group-hover:scale-[1.04] motion-reduce:lg:transform-none motion-reduce:lg:transition-none"
                   }
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 />

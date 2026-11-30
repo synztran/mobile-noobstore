@@ -174,10 +174,10 @@ export function ShopFilterPanel({
                   type="button"
                   onClick={() => setBrand(brand === b ? null : b)}
                   className={clsx(
-                    "rounded-full border px-3 py-1 text-xs font-bold transition-colors",
+                    "rounded-full border border-outline-variant/40 px-3 py-1 text-xs font-bold transition-colors",
                     brand === b
-                      ? "border-primary bg-primary text-on-primary"
-                      : "border-outline-variant/40 text-on-surface-variant hover:border-outline hover:text-on-surface"
+                      ? "bg-primary text-on-primary"
+                      : "text-on-surface-variant hover:border-outline hover:text-on-surface"
                   )}
                 >
                   {b}

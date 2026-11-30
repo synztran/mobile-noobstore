@@ -98,7 +98,7 @@ export function ProductRail({
       {/* ── Horizontal scroll rail with smooth momentum ── */}
       <div
         ref={scrollRef}
-        className="hide-scrollbar flex snap-x snap-mandatory gap-3.5 overflow-x-auto overscroll-x-contain pb-2 pt-1 lg:gap-4"
+        className="hide-scrollbar flex snap-x snap-mandatory gap-3.5 overflow-x-auto overscroll-x-contain lg:gap-4"
       >
         {products.map((p, i) => (
           <motion.div
@@ -107,7 +107,7 @@ export function ProductRail({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: Math.min(i * 0.04, 0.24), duration: 0.25, ease: "easeOut" }}
-            className={`${cardWidth} shrink-0 snap-start rounded-2xl border border-outline-variant/20 bg-surface-container-lowest/80 p-2.5 transition-all hover:border-primary/30 hover:shadow-ambient-sm`}
+            className={`${cardWidth} shrink-0 snap-start rounded-2xl border border-outline-variant/20 bg-surface-container-lowest p-2.5 transition-[border-color,box-shadow] lg:p-0 lg:hover:border-primary/30 lg:hover:shadow-ambient-sm`}
           >
             <ProductCard product={p} />
           </motion.div>

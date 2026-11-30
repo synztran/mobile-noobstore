@@ -120,7 +120,7 @@ function InfiniteScrollSentinel({
   return (
     <div
       ref={sentinelRef}
-      className="relative flex min-h-16 justify-center py-6"
+      className="relative flex min-h-16 justify-center py-6 lg:col-start-2"
     >
       {isFetchingNextPage ? (
         <span className="loading loading-spinner loading-sm text-primary" />
@@ -129,17 +129,26 @@ function InfiniteScrollSentinel({
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="pointer-events-none fixed bottom-24 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-surface-container-lowest px-3 py-1.5 text-xs font-semibold text-on-surface-variant shadow-ambient-sm lg:bottom-6"
+          className="pointer-events-none fixed bottom-24 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center lg:bottom-6 lg:left-[calc(50%+146px)] lg:right-auto"
           aria-hidden="true"
         >
-          <span>Cuộn để xem thêm</span>
-          <motion.span
-            animate={shouldReduceMotion ? undefined : { y: [0, 3, 0] }}
-            transition={{ duration: 1.2, repeat: 2, ease: "easeInOut" }}
-            className="inline-flex"
-          >
-            <ChevronDown size={14} />
-          </motion.span>
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-primary/30 bg-primary text-on-primary shadow-ambient-md">
+            {!shouldReduceMotion && (
+              <motion.span
+                aria-hidden="true"
+                animate={{ scale: [1, 1.55], opacity: [0.45, 0] }}
+                transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
+                className="absolute inset-0 rounded-full border-2 border-primary"
+              />
+            )}
+            <motion.span
+              animate={shouldReduceMotion ? undefined : { y: [0, 4, 0] }}
+              transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}
+              className="relative inline-flex"
+            >
+              <ChevronDown size={16} strokeWidth={2.5} />
+            </motion.span>
+          </span>
         </motion.div>
       ) : null}
     </div>
@@ -269,11 +278,11 @@ export function ShopPageClient({
 
         <RecentlyViewedRail />
 
-        {/* <InfiniteScrollSentinel
+        <InfiniteScrollSentinel
           hasNextPage={hasNextPage}
           isFetchingNextPage={isFetchingNextPage}
           sentinelRef={sentinelRef}
-        /> */}
+        />
       </div>
     </div>
   );

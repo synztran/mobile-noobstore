@@ -197,7 +197,7 @@ export function ShopControls({
             aria-label="Sắp xếp sản phẩm"
             value={sort}
             onChange={(e) => handleSort(e.target.value as SortOption)}
-            className="hidden rounded-xl border border-outline-variant/40 bg-surface-container py-2.5 pl-4 pr-10 text-xs font-bold text-on-surface outline-none transition-colors focus:border-primary lg:block [background-position:right_1.25rem_center]"
+            className="hidden rounded-xl border border-outline-variant/40 bg-surface-container py-2.5 pl-4 pr-10 text-xs font-bold text-on-surface outline-none transition-colors focus:border-primary lg:block [background-position:right_1rem_center]"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
